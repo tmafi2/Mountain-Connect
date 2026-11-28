@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect, Suspense } from "react";
 import { formatSeasonDays } from "@/lib/resorts/season";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { resorts } from "@/lib/data/resorts";
+import { resortsLite as resorts } from "@/lib/data/resorts-lite";
 import type { Resort } from "@/types/database";
 import { ResortBanner } from "@/components/ResortBanner";
 import { flagForCountry } from "@/lib/resort-banner";

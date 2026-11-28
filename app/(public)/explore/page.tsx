@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
-import { resorts } from "@/lib/data/resorts";
+import { resortsLite as resorts } from "@/lib/data/resorts-lite";
 import { regionHierarchy, type ResortEntry } from "@/lib/data/region-hierarchy";
 import { countrySlug, flagForCountry } from "@/lib/resort-banner";
 import { ResortBanner } from "@/components/ResortBanner";

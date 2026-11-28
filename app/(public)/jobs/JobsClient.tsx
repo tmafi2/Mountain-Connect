@@ -6,7 +6,7 @@ import Link from "next/link";
 import {
   type JobListing,
 } from "@/lib/data/jobs";
-import { resorts } from "@/lib/data/resorts";
+import { resortsLite as resorts } from "@/lib/data/resorts-lite";
 import ResortMap from "@/components/ui/ResortMap";
 import type { MapPin } from "@/components/ui/Map";
 import { MAPS_ENABLED } from "@/lib/config/features";

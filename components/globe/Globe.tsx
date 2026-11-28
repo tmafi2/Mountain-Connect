@@ -17,7 +17,7 @@ import {
   Scene,
   Camera,
 } from "three";
-import { resorts } from "@/lib/data/resorts";
+import { resortsLite as resorts } from "@/lib/data/resorts-lite";
 import { regionHierarchy } from "@/lib/data/region-hierarchy";
 import {
   countryViews,

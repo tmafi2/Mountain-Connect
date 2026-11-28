@@ -11,7 +11,7 @@ import {
   ShaderMaterial,
   WebGLRenderer,
 } from "three";
-import { resorts } from "@/lib/data/resorts";
+import { resortsLite as resorts } from "@/lib/data/resorts-lite";
 import { buildParticleField, dispersionAt, type ParticleField } from "@/lib/globe/particles";
 import {
   FORMATION_BUILDERS,

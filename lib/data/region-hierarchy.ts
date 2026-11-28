@@ -27,7 +27,7 @@
 // Zealand's editorial clusters. None of that changes when a resort is added,
 // which is exactly why it is safe to hand-maintain and membership was not.
 
-import { resorts } from "./resorts";
+import { resortsLite as resorts } from "./resorts-lite";
 
 export interface ResortEntry {
   id: string;

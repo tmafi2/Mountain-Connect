@@ -27,7 +27,7 @@ import {
   Points,
   ShaderMaterial,
 } from "three";
-import { resorts } from "../data/resorts";
+import { resortsLite as resorts } from "../data/resorts-lite";
 import { buildParticleField } from "./particles";
 
 /**
