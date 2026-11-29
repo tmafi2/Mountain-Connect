@@ -17,7 +17,7 @@ import CtaButtons from "./home/CtaButtons";
    reveals through SplitLines/RiseIn instead. Leaving it in would mean two
    independent observers racing over the same page. */
 import SplitLines, { RiseIn } from "./home/SplitLines";
-import { Band, Column, Statement, Eyebrow } from "./home/Beats";
+import { Band, Column, Statement, Eyebrow, Scrim } from "./home/Beats";
 
 const TITLE = "Mountain Connects — Seasonal Jobs at Ski Resorts Worldwide";
 
@@ -144,7 +144,7 @@ function Numbered({ n, title, children }: { n: string; title: string; children: 
       </span>
       <div>
         <h3 className="text-[15px] font-semibold text-white">{title}</h3>
-        <p className="mt-1.5 text-[14px] font-light leading-relaxed text-white/70">{children}</p>
+        <p className="mt-1.5 text-[14px] font-light leading-relaxed text-white/85">{children}</p>
       </div>
     </div>
   );
@@ -164,7 +164,7 @@ function Listed({
       <span className="mt-0.5 shrink-0 text-secondary-light">{icon}</span>
       <div>
         <h3 className="text-[15px] font-semibold text-white">{title}</h3>
-        <p className="mt-1.5 text-[14px] font-light leading-relaxed text-white/70">{children}</p>
+        <p className="mt-1.5 text-[14px] font-light leading-relaxed text-white/85">{children}</p>
       </div>
     </div>
   );
@@ -227,7 +227,8 @@ export default async function HomePage() {
           renders "—" rather than animating to nought. See
           lib/stats/platform-stats.ts. */}
       <section className="relative flex min-h-[70vh] items-center px-6 py-24 md:px-12">
-        <div className="mx-auto w-full max-w-[1280px]">
+        <Scrim shape="band" />
+        <div className="relative mx-auto w-full max-w-[1280px]">
           <div className="grid grid-cols-2 gap-y-16 md:grid-cols-4">
             {[
               { value: stats.resorts, label: "Ski Resorts" },
@@ -310,7 +311,7 @@ export default async function HomePage() {
           as="p"
           text="Three simple steps to finding your next seasonal adventure."
           delayMs={120}
-          className="mt-5 text-[17px] font-light leading-relaxed text-white/75"
+          className="mt-5 text-[17px] font-light leading-relaxed text-white/85"
         />
 
         <div className="mt-10 space-y-6">
@@ -358,7 +359,7 @@ export default async function HomePage() {
           as="p"
           text="From the powdery slopes of Niseko to the legendary runs of Chamonix — explore detailed resort profiles, staff information, and live job openings all in one place."
           delayMs={120}
-          className="mt-5 text-[17px] font-light leading-relaxed text-white/75"
+          className="mt-5 text-[17px] font-light leading-relaxed text-white/85"
         />
 
         <RiseIn delayMs={60}>
@@ -378,7 +379,7 @@ export default async function HomePage() {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                 </svg>
-                <span className="text-[14px] font-light text-white/75">{item}</span>
+                <span className="text-[14px] font-light text-white/85">{item}</span>
               </div>
             ))}
           </div>
@@ -516,7 +517,7 @@ export default async function HomePage() {
           as="p"
           text="Post jobs, get verified, and connect with qualified seasonal workers from around the world. Streamline your hiring with video interviews and applicant tracking."
           delayMs={120}
-          className="mt-5 text-[17px] font-light leading-relaxed text-white/75"
+          className="mt-5 text-[17px] font-light leading-relaxed text-white/85"
         />
 
         <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6">
@@ -530,7 +531,7 @@ export default async function HomePage() {
               <div className="border-t border-white/10 pt-4">
                 <span className="text-xl">{item.icon}</span>
                 <h3 className="mt-2 text-[14px] font-semibold text-white">{item.title}</h3>
-                <p className="mt-1 text-[13px] font-light text-white/65">{item.desc}</p>
+                <p className="mt-1 text-[13px] font-light text-white/85">{item.desc}</p>
               </div>
             </RiseIn>
           ))}
@@ -565,7 +566,7 @@ export default async function HomePage() {
               as="p"
               text="Everything you need to find your next season or hire your next team."
               delayMs={140}
-              className="mx-auto mt-5 max-w-xl text-[17px] font-light leading-relaxed text-white/75"
+              className="mx-auto mt-5 max-w-xl text-[17px] font-light leading-relaxed text-white/85"
             />
           </div>
 
@@ -609,7 +610,7 @@ export default async function HomePage() {
                 <div className="border-t border-white/15 pt-6">
                   {card.icon}
                   <h3 className="mt-4 text-[16px] font-semibold text-white">{card.title}</h3>
-                  <p className="mt-2 text-[14px] font-light leading-relaxed text-white/70">
+                  <p className="mt-2 text-[14px] font-light leading-relaxed text-white/85">
                     {card.description}
                   </p>
                 </div>
@@ -620,8 +621,16 @@ export default async function HomePage() {
       </Band>
 
       {/* ═══ FAQ ═══════════════════════════════════════════ */}
+      {/* ⚠️ `page`, not `band`. This section is nothing but reading — 51 lines
+          of 14–17px body copy running its whole height — and it sits at the
+          cloud's PEAK dispersion, where the particles are a formless scatter
+          across the entire screen rather than a shape worth preserving. A
+          three-stop band is at full strength for an instant in the middle,
+          which left 44 of those 51 lines with part of their background
+          brighter than the text. */}
       <section className="relative px-6 py-28 md:px-12">
-        <div className="mx-auto max-w-4xl">
+        <Scrim shape="page" />
+        <div className="relative mx-auto max-w-4xl">
           <div className="text-center">
             <Eyebrow>Common Questions</Eyebrow>
             <SplitLines
@@ -634,7 +643,7 @@ export default async function HomePage() {
               as="p"
               text="Everything you need to know before applying for a seasonal role — or posting one."
               delayMs={140}
-              className="mx-auto mt-5 max-w-xl text-[17px] font-light leading-relaxed text-white/75"
+              className="mx-auto mt-5 max-w-xl text-[17px] font-light leading-relaxed text-white/85"
             />
           </div>
 
@@ -655,7 +664,7 @@ export default async function HomePage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
                   </summary>
-                  <p className="mt-3 max-w-2xl text-[14px] font-light leading-relaxed text-white/72">
+                  <p className="mt-3 max-w-2xl text-[14px] font-light leading-relaxed text-white/85">
                     {a}
                   </p>
                 </details>
@@ -667,7 +676,8 @@ export default async function HomePage() {
 
       {/* ═══ CTA — the closing ask ═════════════════════════ */}
       <section className="relative flex min-h-screen items-center justify-center px-6 py-28">
-        <div className="mx-auto max-w-2xl text-center">
+        <Scrim shape="band" />
+        <div className="relative mx-auto max-w-2xl text-center">
           <Eyebrow>Ready?</Eyebrow>
           <SplitLines
             as="h2"
@@ -679,7 +689,7 @@ export default async function HomePage() {
             as="p"
             text="Join the community of seasonal workers and mountain businesses already on Mountain Connects."
             delayMs={160}
-            className="mx-auto mt-6 max-w-lg text-[17px] font-light leading-relaxed text-white/75"
+            className="mx-auto mt-6 max-w-lg text-[17px] font-light leading-relaxed text-white/85"
           />
           <RiseIn delayMs={240}>
             <CtaButtons userRole={userRole} variant="bottom" />
