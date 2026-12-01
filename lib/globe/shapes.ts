@@ -1178,14 +1178,33 @@ export const FORMATION_BUILDERS: Record<
  *
  * ⚠️ THE GLOBE LETS GO AT THE FIRST STATEMENT, NOT THE LAST, and it was
  * chosen by reading the three sentences against the curve rather than by
- * tidiness. They run "advertised in Facebook groups, on noticeboards, and by
- * word of mouth" (0.120) / "scattered across a hundred mountain towns"
- * (0.164) / "we gather them into one place" (0.209). Letting go at 0.120 puts
- * the cloud 42% apart AND OPENING under the word "scattered", and just past
- * its peak and CLOSING under "we gather" — the direction of travel matches
- * both. Holding on to the second statement instead, which was the first
- * draft, read "scattered" against a world that is perfectly whole and "we
- * gather" against one still flying apart: wrong on both.
+ * tidiness. Letting go there puts the cloud part-way apart AND OPENING under
+ * the word "scattered", and just past its peak and CLOSING under "we gather"
+ * — the direction of travel matches both. Holding on to the second statement
+ * instead, which was the first draft, read "scattered" against a world that
+ * is perfectly whole and "we gather" against one still flying apart: wrong
+ * on both.
+ *
+ * ⚠️ THE THREE SENTENCES NOW SHARE ONE PINNED SLOT, so their positions are
+ * no longer three section centres but three points inside one section (see
+ * `StatementSequence`). Re-measured off the running page at 1512x830: the
+ * sequence occupies 0.123–0.267 and the sentences are read at **0.140 /
+ * 0.191 / 0.246**, against 0.118 / 0.162 / 0.206 when each had its own
+ * half-screen. That is why the opening hold moved 0.095 → 0.118: it still
+ * ends exactly where the first sentence is centred, which is what "lets go
+ * at the first statement" means. Measured on the curve afterwards, the three
+ * read at 5% apart and still, 29% and OPENING, and 48% and CLOSING — the
+ * same three readings the old numbers were chosen to produce.
+ *
+ * ⚠️ EVERY OTHER STOP MOVED TOO, and none of them by choice. The statement
+ * section went from 3 × 55vh to one 300svh pinned track, which added 1119px
+ * to a 11191px document — so every section below it sits at a different
+ * FRACTION while sitting in exactly the same PLACE on screen, and a fraction
+ * is what this file is written in. The shape↔section pairing is unchanged,
+ * the gaps are the same 1245px columns they always were, and `HOLD_HALF`
+ * was re-derived to the same 518px of hold. Nothing about the cloud's
+ * behaviour changed; the arithmetic underneath it did. The numbers were read
+ * out of the running page, never scaled by hand.
  *
  * ⚠️ THE CLOSING HOLD IS AT 0.958, NOT 1.0, because that is where the CTA
  * section is actually centred. With the stop at the foot of the document the
@@ -1195,12 +1214,12 @@ export const FORMATION_BUILDERS: Record<
  */
 export const FORMATION_STOPS: { at: number; shape: Formation }[] = [
   { at: 0.0, shape: "globe" },
-  { at: 0.095, shape: "globe" }, // hold: hero, the figures, the first statement
-  { at: 0.292, shape: "signpost" }, // hold: "How It Works" — three arms, three steps
-  { at: 0.414, shape: "mountains" }, // hold: "Discover Resorts"
-  { at: 0.535, shape: "snowflake" }, // hold: "Platform Features"
-  { at: 0.657, shape: "lift" }, // hold: "For Businesses"
-  { at: 0.779, shape: "village" }, // hold: "Why Mountain Connects"
+  { at: 0.118, shape: "globe" }, // hold: hero, the figures, the first statement
+  { at: 0.358, shape: "signpost" }, // hold: "How It Works" — three arms, three steps
+  { at: 0.466, shape: "mountains" }, // hold: "Discover Resorts"
+  { at: 0.575, shape: "snowflake" }, // hold: "Platform Features"
+  { at: 0.683, shape: "lift" }, // hold: "For Businesses"
+  { at: 0.792, shape: "village" }, // hold: "Why Mountain Connects"
   { at: 0.958, shape: "globe" }, // the world again, for the closing ask
   { at: 1.0, shape: "globe" }, // …and whole all the way to the foot
 ];
@@ -1218,9 +1237,19 @@ export const FORMATION_STOPS: { at: number; shape: Formation }[] = [
  * still a fifth dispersed AT the stop and never actually arrived. You were
  * never shown the shape; you were shown it approaching and departing.
  *
- * 0.025 either side is 0.05 of the page, about 565px, two thirds of a screen
- * at a normal viewport. That is long enough for the easing to settle inside
- * the band and leave the shape genuinely motionless for a stretch.
+ * 0.0225 either side is 0.045 of the page, about 518px, two thirds of a
+ * screen at a normal viewport. That is long enough for the easing to settle
+ * inside the band and leave the shape genuinely motionless for a stretch.
+ *
+ * ⚠️ IT WAS 0.025 AND NOTHING ON SCREEN CHANGED WHEN IT MOVED. This is a
+ * fraction of the page, and the page got longer: `StatementSequence` took
+ * the three statements from 3 × 55vh to one 300svh pinned track, so the
+ * document went 11191px → 12310px at a 1512x830 viewport. 0.025 of the old
+ * page was 518px of hold; 0.0225 of the new one is 518px of hold. The ramp
+ * either side is 363px before and after. The number had to move for the
+ * distance to stay still — and the DISTANCE is what the reader meets, so
+ * when the page length changes, re-derive this rather than keeping the
+ * digit and quietly shortening every hold on the page.
  *
  * ⚠️ IT IS PAID FOR OUT OF THE EXPLODE. The gap between two sections is about
  * 0.122 of the page and that is fixed — making the sections taller grows the
@@ -1231,7 +1260,7 @@ export const FORMATION_STOPS: { at: number; shape: Formation }[] = [
  * PEAK in particles.ts came down from 0.78 to 0.52 in the same change. Raise
  * this number and that one has to fall.
  */
-export const HOLD_HALF = 0.025;
+export const HOLD_HALF = 0.0225;
 
 /**
  * The authored stops expanded into hold BANDS — the list both curves read.

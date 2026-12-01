@@ -17,7 +17,8 @@ import CtaButtons from "./home/CtaButtons";
    reveals through SplitLines/RiseIn instead. Leaving it in would mean two
    independent observers racing over the same page. */
 import SplitLines, { RiseIn } from "./home/SplitLines";
-import { Band, Column, Statement, Eyebrow, Scrim } from "./home/Beats";
+import StatementSequence from "./home/StatementSequence";
+import { Band, Column, Eyebrow, Scrim } from "./home/Beats";
 
 const TITLE = "Mountain Connects — Seasonal Jobs at Ski Resorts Worldwide";
 
@@ -274,29 +275,24 @@ export default async function HomePage() {
           with no section under it into the document outline. These three are
           one continuous thought that happens to be set large — the size is
           typographic, and the outline should not pretend otherwise. */}
-      <Statement>
-        <SplitLines
-          as="p"
-          text="Seasonal work gets advertised in Facebook groups, on noticeboards, and by word of mouth."
-          className="text-[28px] font-normal leading-[1.2] tracking-tight text-white md:text-[44px]"
-        />
-      </Statement>
-
-      <Statement>
-        <SplitLines
-          as="p"
-          text="Scattered across a hundred mountain towns, in a dozen countries, on the other side of the world from the people who want them."
-          className="text-[28px] font-normal leading-[1.2] tracking-tight text-white/85 md:text-[44px]"
-        />
-      </Statement>
-
-      <Statement>
-        <SplitLines
-          as="p"
-          text="We gather them into one place — with what each advert actually says about pay, housing and a pass."
-          className="text-[28px] font-normal leading-[1.2] tracking-tight text-white md:text-[44px]"
-        />
-      </Statement>
+      {/* ⚠️ ONE SLOT, THREE SENTENCES — they no longer travel up the page.
+          Each used to be its own half-screen `Statement`, so the reader's eye
+          had to follow the words upward and the next line arrived from the
+          bottom of the screen. The section is now several screens tall with a
+          sticky stage inside it, and the three swap over inside a clipped box
+          that never moves: the words change, the place they are read does
+          not. Measured off cesca-and-co.vercel.app — see StatementSequence.
+          ⚠️ All three are the same white now. The second was `text-white/85`
+          as a typographic choice while they sat on three separate screens;
+          sharing one slot, a sentence that is dimmer than the one it replaces
+          reads as a fault rather than a decision. */}
+      <StatementSequence
+        lines={[
+          "Seasonal work gets advertised in Facebook groups, on noticeboards, and by word of mouth.",
+          "Scattered across a hundred mountain towns, in a dozen countries, on the other side of the world from the people who want them.",
+          "We gather them into one place — with what each advert actually says about pay, housing and a pass.",
+        ]}
+      />
 
       {/* ═══ HOW IT WORKS — narrow column, RIGHT ═══════════ */}
       <Column side="right">

@@ -33,6 +33,10 @@ const BEATS = readFileSync(
   join(process.cwd(), "app", "(public)", "home", "Beats.tsx"),
   "utf8",
 );
+const SEQUENCE = readFileSync(
+  join(process.cwd(), "app", "(public)", "home", "StatementSequence.tsx"),
+  "utf8",
+);
 
 /** Each literal `<section …>` in a file, with the markup up to the next one. */
 function sections(src: string): string[] {
@@ -69,6 +73,24 @@ test("Column, Statement and Band each render a scrim", () => {
 });
 
 /**
+ * ⚠️ The statement sequence is a <section> of its own, rendered from its own
+ * file rather than through a primitive — which is EXACTLY the shape of the
+ * bug this whole test exists for. The four sections that had no scrim had
+ * none because they were written outside `Column`/`Band`/`Statement`. A
+ * section that is pinned for three screens with nothing but copy on it is
+ * the worst possible one to leave bare.
+ */
+test("the statement sequence carries a scrim", () => {
+  const found = sections(SEQUENCE);
+  assert.equal(found.length, 1, "StatementSequence should render one section");
+  assert.match(
+    found[0],
+    /<Scrim shape="(band|page|left|right)"/,
+    "the pinned statement stage opens without a <Scrim>",
+  );
+});
+
+/**
  * ⚠️ ONE DEFINITION. Four hand-written copies of `JOB_CATEGORIES` is how
  * migration 00125 went wrong; a gradient copied per section is the same
  * mistake in CSS. Anything that wants a ground picks a shape.
@@ -84,11 +106,16 @@ test("the scrim gradients are defined once", () => {
   // events, inset-0, a gradient. A tint ON something — the mobile photo card
   // carries `bg-gradient-to-t from-primary/40` over its own <Image> — is none
   // of those and is not what this is about.
-  assert.equal(
-    (HOME.match(/pointer-events-none[^"]*absolute inset-0[^"]*gradient/g) ?? []).length,
-    0,
-    "page.tsx should use <Scrim>, not its own scrim gradient",
-  );
+  for (const [name, src] of [
+    ["page.tsx", HOME],
+    ["StatementSequence.tsx", SEQUENCE],
+  ] as const) {
+    assert.equal(
+      (src.match(/pointer-events-none[^"]*absolute inset-0[^"]*gradient/g) ?? []).length,
+      0,
+      `${name} should use <Scrim>, not its own scrim gradient`,
+    );
+  }
 });
 
 /**

@@ -159,13 +159,35 @@ test("the cloud is whole where a shape is held, and apart between them", () => {
  * FORMATION_STOPS it is piecewise-smooth by construction, so the only thing
  * that can produce a step at all is two stops at the same progress — which
  * gives a vertical jump of the full 0.735, five times this limit.
+ *
+ * ⚠️ THE LIMIT IS PER SCREEN, NOT PER PAGE, and it used to be written as the
+ * latter. Everything above reasons in SCROLL DISTANCE — "a ramp of a quarter
+ * of a screen", "about 690px" — because what outruns the easing is a wheel
+ * flick, and a wheel flick moves pixels. But the sample below is a fraction
+ * of the page, so when the page gets LONGER each sample covers more pixels
+ * and the same physical ramp reports a bigger step. That is not a regression
+ * and the guard must not read it as one.
+ *
+ * It bit on 2026-11-30. `StatementSequence` took the page from 13.48 screens
+ * to 14.83, and the four column ramps — unchanged at 1245px, carrying
+ * unchanged dispersion — went from a reported 0.102 to 0.113 purely because
+ * 0.005 of the page grew from 52px to 59px. Converting through the page
+ * height holds the limit still: 0.15 per 0.0674-screen sample is **2.23 of
+ * dispersion per screen of scroll**, and that is the number the prose above
+ * is really about.
  */
-const MAX_STEP = 0.15;
+/** The homepage at a 1512x830 viewport, measured off the running document. */
+const PAGE_SCREENS = 14.83;
+/** How far apart the samples below are, as a fraction of the page. */
+const SAMPLE = 0.005;
+/** The boundary: faster than this and a flick outruns the render loop. */
+const MAX_PER_SCREEN = 2.23;
+const MAX_STEP = MAX_PER_SCREEN * SAMPLE * PAGE_SCREENS;
 
 test("dispersion moves smoothly, with no jumps between keyframes", () => {
   let prev = dispersionAt(0);
   let worst = 0;
-  for (let p = 0.005; p <= 1; p += 0.005) {
+  for (let p = SAMPLE; p <= 1; p += SAMPLE) {
     const d = dispersionAt(p);
     worst = Math.max(worst, Math.abs(d - prev));
     assert.ok(
